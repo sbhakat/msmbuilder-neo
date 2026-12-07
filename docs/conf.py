@@ -113,6 +113,43 @@ html_sidebars = {'index': [], 'migration': [], 'whats_new': []}
 
 
 # --- publications page -----------------------------------------------------------------
+# Sections in display order; each publication's `category` field picks one.
+PUBLICATION_SECTIONS = [
+    ('msm', 'Markov state models',
+     'Introductions to Markov state models and current practice for building them '
+     '(see :ref:`msm`).'),
+    ('deep', 'Deep learning of slow modes',
+     'The methods behind :class:`~msmbuilder.decomposition.VAMPNet` and '
+     ':class:`~msmbuilder.decomposition.DeepTICA`.'),
+    ('cv', 'Collective variables and dimensionality reduction',
+     'Choosing low-dimensional coordinates for MSMs and enhanced sampling '
+     '(see :ref:`decomposition`).'),
+    ('applications', 'AI, molecular dynamics and MSMs',
+     'Applications that combine machine learning, simulation and Markov state models.'),
+]
+
+
+def _format_authors(authors):
+    if len(authors) <= 2:
+        return ' and '.join(authors)
+    return ', '.join(authors[:-1]) + ' and ' + authors[-1]
+
+
+def _format_source(pub):
+    """ACS-style source line: *Journal* **year**, *volume* (issue), pages. DOI."""
+    pages = pub.get('pages').replace('--', '\u2013')
+    if pub.type == 'misc' and pub.get('archiveprefix').lower() == 'arxiv':
+        eprint = pub.get('eprint')
+        return (f"*arXiv* **{pub.get('year')}**, "
+                f"`arXiv:{eprint} <https://arxiv.org/abs/{eprint}>`__ "
+                f"[{pub.get('primaryclass')}].")
+    issue = f" ({pub.get('number')})" if pub.get('number') else ''
+    line = f"*{pub.get('journal')}* **{pub.get('year')}**, *{pub.get('volume')}*{issue}, {pages}."
+    if pub.get('doi'):
+        line += f" :doi:`{pub.get('doi')}`"
+    return line
+
+
 def render_publications():
     from jinja2 import Environment, FileSystemLoader
 
@@ -120,8 +157,19 @@ def render_publications():
     env = Environment(loader=FileSystemLoader(str(HERE)))
     template = env.get_template('publications_templ.rst')
     pubs = bibparse.entries.parseString((HERE / 'publications.bib').read_text())
-    pubs = sorted(pubs, key=lambda x: -int(x.fields['year']))
-    (HERE / 'publications.rst').write_text(template.render(publications=pubs))
+    known = {key for key, _, _ in PUBLICATION_SECTIONS}
+    unknown = sorted({p.get('category') for p in pubs} - known)
+    if unknown:
+        raise ValueError(f'publications.bib: unknown category {unknown}; use one of {sorted(known)}')
+    sections = []
+    for key, title, intro in PUBLICATION_SECTIONS:
+        members = sorted((p for p in pubs if p.get('category') == key),
+                         key=lambda p: -int(p.get('year')))
+        if members:
+            sections.append({'title': title, 'intro': intro, 'publications': [
+                {'title': p.get('title'), 'authors': _format_authors(p.author),
+                 'source': _format_source(p)} for p in members]})
+    (HERE / 'publications.rst').write_text(template.render(sections=sections))
 
 
 render_publications()

@@ -112,12 +112,20 @@ What it does
        package versions and checksums; ``msmb Pipeline --verify`` checks a
        rerun reproduces it.
 
+.. _citing:
+
 Citing
 ------
 
-If you use MSMBuilder Neo in published work, please cite the MSMBuilder
-papers listed under :ref:`publications`, and the papers of the methods you
-use (each page lists them).
+If you use MSMBuilder Neo in published work, please cite MSMBuilder:
+
+    Matthew P. Harrigan, Mohammad M. Sultan, Carlos X. Hernández, Brooke E. Husic,
+    Peter Eastman, Christian R. Schwantes, Kyle A. Beauchamp, Robert T. McGibbon and
+    Vijay S. Pande. MSMBuilder: Statistical Models for Biomolecular Dynamics.
+    *Biophys. J.* **2017**, *112* (1), 10–15. :doi:`10.1016/j.bpj.2016.10.042`
+
+and the papers of the methods you use (each page lists them). :ref:`publications`
+has further reading on Markov state models and the methods in MSMBuilder Neo.
 
 MSMBuilder Neo is licensed under the GNU LGPL, version 2.1 or later.
 Development happens on `GitHub <https://github.com/sbhakat/msmbuilder-neo>`_.
