@@ -16,9 +16,9 @@ import msmbuilder.version  # noqa: E402
 
 # --- project ----------------------------------------------------------------------
 project = 'MSMBuilder Neo'
-author = 'The MSMBuilder and MSMBuilder Neo authors'
+author = 'The MSMBuilder authors and Soumendranath Bhakat'
 copyright = '2014-2016 Stanford University and the MSMBuilder authors; ' \
-            '2026 the MSMBuilder Neo authors'
+            '2026 Soumendranath Bhakat (MSMBuilder Neo)'
 version = msmbuilder.version.short_version
 release = msmbuilder.version.version
 

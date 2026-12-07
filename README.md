@@ -123,5 +123,6 @@ Credits and license
 
 MSMBuilder was created by the Pande lab at Stanford University.
 msmbuilder2022 is developed and maintained by Xuhui Huang's group at the
-University of Wisconsin-Madison. MSMBuilder Neo keeps their copyright notices
-and is licensed under the GNU LGPL, version 2.1 or later.
+University of Wisconsin-Madison. MSMBuilder Neo is developed by Soumendranath
+Bhakat (copyright 2026), keeps the copyright notices of MSMBuilder and
+msmbuilder2022, and is licensed under the GNU LGPL, version 2.1 or later.
