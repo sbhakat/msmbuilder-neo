@@ -107,14 +107,22 @@ Bug reports and questions: [GitHub issues](https://github.com/sbhakat/msmbuilder
 Citing
 ------
 
-If you use MSMBuilder Neo in published work, please cite the MSMBuilder
-papers (listed under [Publications](https://sbhakat.github.io/msmbuilder-neo/publications.html))
+If you use MSMBuilder Neo in published work, please cite MSMBuilder:
+
+> M. P. Harrigan, M. M. Sultan, C. X. Hernández, B. E. Husic, P. Eastman,
+> C. R. Schwantes, K. A. Beauchamp, R. T. McGibbon and V. S. Pande.
+> MSMBuilder: Statistical Models for Biomolecular Dynamics. *Biophys. J.*
+> **2017**, *112* (1), 10–15. https://doi.org/10.1016/j.bpj.2016.10.042
+
 and the papers of the methods you use; each documentation page lists them.
+[Publications](https://sbhakat.github.io/msmbuilder-neo/publications.html) has
+further reading on Markov state models and the methods in MSMBuilder Neo.
 
 Credits and license
 -------------------
 
 MSMBuilder was created by the Pande lab at Stanford University.
 msmbuilder2022 is developed and maintained by Xuhui Huang's group at the
-University of Wisconsin-Madison. MSMBuilder Neo keeps their copyright notices
-and is licensed under the GNU LGPL, version 2.1 or later.
+University of Wisconsin-Madison. MSMBuilder Neo is developed by Soumendranath
+Bhakat (copyright 2026), keeps the copyright notices of MSMBuilder and
+msmbuilder2022, and is licensed under the GNU LGPL, version 2.1 or later.
